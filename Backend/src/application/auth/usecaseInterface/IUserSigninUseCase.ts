@@ -1,5 +1,8 @@
-import { IUserSigninRequestDto, IUserSigninResponseDto } from "../../../domain/dtos/user/userSigninDto";
+import {
+  IUserSigninRequestDto,
+  IUserSigninResponseDto,
+} from "../../../domain/dtos/user/userSigninDto";
 
-export interface IUserSigninUseCase{
-    execute(signinData:IUserSigninRequestDto):Promise<IUserSigninResponseDto>;
+export interface IUserSigninUseCase {
+  execute(signinData: IUserSigninRequestDto): Promise<IUserSigninResponseDto>;
 }

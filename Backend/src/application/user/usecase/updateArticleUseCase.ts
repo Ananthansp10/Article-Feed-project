@@ -7,22 +7,36 @@ import { ErrorMessage } from "../../../common/error";
 import { StatusCode } from "../../../common/statusCode";
 import { ArticleEntity } from "../../../domain/entity/article/articleEntity";
 
-export class UpdateArticleUseCase implements IUpdateArticleUseCase{
+export class UpdateArticleUseCase implements IUpdateArticleUseCase {
+  constructor(private _articleRepo: IArticleRepository) {}
 
-    constructor(private _articleRepo:IArticleRepository){}
-
-    async execute(articleId: string, articleData: IArticleRequestDto): Promise<void> {
-        try {
-            const isArticleExist = this._articleRepo.findById(new mongoose.Types.ObjectId(articleId))
-            if(!isArticleExist){
-                throw new CustomError(ErrorMessage.ARTICLE_NOT_EXIST,StatusCode.NOT_FOUND)
-            }else{
-                let currentDate = new Date().toISOString().split('T')[0]
-                const article = new ArticleEntity({...articleData,date:articleData.date ? articleData.date : currentDate,isVisible:true})
-                await this._articleRepo.updateArticle(new mongoose.Types.ObjectId(articleId),article)
-            }
-        } catch (error) {
-            throw error
-        }
+  async execute(
+    articleId: string,
+    articleData: IArticleRequestDto,
+  ): Promise<void> {
+    try {
+      const isArticleExist = this._articleRepo.findById(
+        new mongoose.Types.ObjectId(articleId),
+      );
+      if (!isArticleExist) {
+        throw new CustomError(
+          ErrorMessage.ARTICLE_NOT_EXIST,
+          StatusCode.NOT_FOUND,
+        );
+      } else {
+        let currentDate = new Date().toISOString().split("T")[0];
+        const article = new ArticleEntity({
+          ...articleData,
+          date: articleData.date ? articleData.date : currentDate,
+          isVisible: true,
+        });
+        await this._articleRepo.updateArticle(
+          new mongoose.Types.ObjectId(articleId),
+          article,
+        );
+      }
+    } catch (error) {
+      throw error;
     }
+  }
 }

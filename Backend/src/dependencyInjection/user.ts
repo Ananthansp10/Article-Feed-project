@@ -13,33 +13,32 @@ import { GetProfileUseCase } from "../application/user/usecase/getProfileUseCase
 import { ArticleFactory } from "../infrastructure/factoryFunctions/factoryImplementation/article/articleFactory";
 import { GetArticleFeedUseCase } from "../application/user/usecase/getArticleFeedUseCase";
 
-const userFactory = new UserFactory()
-const userAuthRepo = new UserAuthRepository(userFactory)
-const hashPassword = new PasswordHashing()
-const tokenGeneration = new TokenGeneration()
-const articleFactory = new ArticleFactory()
-const userRepo = new UserRepository(
-    userFactory,
-    articleFactory
-)
+const userFactory = new UserFactory();
+const userAuthRepo = new UserAuthRepository(userFactory);
+const hashPassword = new PasswordHashing();
+const tokenGeneration = new TokenGeneration();
+const articleFactory = new ArticleFactory();
+const userRepo = new UserRepository(userFactory, articleFactory);
 
-const userRegisterUseCase = new UserRegisterUseCase(userAuthRepo,hashPassword)
-const userSigninUseCase = new UserSigninUseCase(userAuthRepo,tokenGeneration)
-const changePasswordUseCase = new ChangePasswordUseCase(userAuthRepo,hashPassword)
+const userRegisterUseCase = new UserRegisterUseCase(userAuthRepo, hashPassword);
+const userSigninUseCase = new UserSigninUseCase(userAuthRepo, tokenGeneration);
+const changePasswordUseCase = new ChangePasswordUseCase(
+  userAuthRepo,
+  hashPassword,
+);
 
-const updateProfileUseCase = new UpdateProfileUseCase(userRepo)
-const getProfileUseCase = new GetProfileUseCase(userRepo)
-const getArticleFeedUseCase = new GetArticleFeedUseCase(userAuthRepo,userRepo)
+const updateProfileUseCase = new UpdateProfileUseCase(userRepo);
+const getProfileUseCase = new GetProfileUseCase(userRepo);
+const getArticleFeedUseCase = new GetArticleFeedUseCase(userAuthRepo, userRepo);
 
 export const userAuthController = new UserAuthController(
-    userRegisterUseCase,
-    userSigninUseCase,
-    changePasswordUseCase
-)
+  userRegisterUseCase,
+  userSigninUseCase,
+  changePasswordUseCase,
+);
 
 export const userController = new UserController(
-    updateProfileUseCase,
-    getProfileUseCase,
-    getArticleFeedUseCase
-)
-
+  updateProfileUseCase,
+  getProfileUseCase,
+  getArticleFeedUseCase,
+);

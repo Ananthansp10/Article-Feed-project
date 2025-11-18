@@ -8,21 +8,21 @@ import { ArticleFactory } from "../infrastructure/factoryFunctions/factoryImplem
 import { ArticleRepository } from "../infrastructure/repository/article/articleRepository";
 import { ArticleController } from "../interfaceAdapter/controllers/article/articleController";
 
-const articleFactory = new ArticleFactory()
-const articleRepo = new ArticleRepository(articleFactory)
+const articleFactory = new ArticleFactory();
+const articleRepo = new ArticleRepository(articleFactory);
 
-const articleCreateUseCase = new ArticleCreateUseCase(articleRepo)
-const updateArticleUseCase = new UpdateArticleUseCase(articleRepo)
-const deleteArticleUseCase = new DeleteArticleUseCase(articleRepo)
-const getArticleUseCase = new GetArticleUseCase(articleRepo)
-const addReactionUseCase = new AddReactionUseCase(articleRepo)
-const blockArticleUseCase = new BlockArticleUseCase(articleRepo)
+const articleCreateUseCase = new ArticleCreateUseCase(articleRepo);
+const updateArticleUseCase = new UpdateArticleUseCase(articleRepo);
+const deleteArticleUseCase = new DeleteArticleUseCase(articleRepo);
+const getArticleUseCase = new GetArticleUseCase(articleRepo);
+const addReactionUseCase = new AddReactionUseCase(articleRepo);
+const blockArticleUseCase = new BlockArticleUseCase(articleRepo);
 
 export const articleController = new ArticleController(
-    articleCreateUseCase,
-    updateArticleUseCase,
-    deleteArticleUseCase,
-    getArticleUseCase,
-    addReactionUseCase,
-    blockArticleUseCase
-)
+  articleCreateUseCase,
+  updateArticleUseCase,
+  deleteArticleUseCase,
+  getArticleUseCase,
+  addReactionUseCase,
+  blockArticleUseCase,
+);

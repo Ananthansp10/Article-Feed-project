@@ -1,3 +1,3 @@
-export interface IPasswordHashing{
-    passwordHash(password:string):Promise<string>;
+export interface IPasswordHashing {
+  passwordHash(password: string): Promise<string>;
 }

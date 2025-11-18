@@ -57,9 +57,9 @@ export const verifyToken = (
                 }
                 if (typeof decodeToken === "object" && decodeToken !== null) {
                   const payload = decodeToken as { id: string; email: string };
-                  const generateToken = new TokenGeneration()
+                  const generateToken = new TokenGeneration();
                   const newAccessToken = generateToken.generateAccessToken(
-                    payload.id
+                    payload.id,
                   );
                   res.cookie("accessToken", newAccessToken, {
                     httpOnly: true,

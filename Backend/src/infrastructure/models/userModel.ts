@@ -1,30 +1,32 @@
 import mongoose, { Schema } from "mongoose";
 
-const userSchema = new Schema({
-    userName:{
-        type:String,
-        required:true
+const userSchema = new Schema(
+  {
+    userName: {
+      type: String,
+      required: true,
     },
-    email:{
-        type:String,
-        required:true,
-        unique:true
+    email: {
+      type: String,
+      required: true,
+      unique: true,
     },
-    phoneNumber:{
-        type:String,
-        required:true,
-        unique:true
+    phoneNumber: {
+      type: String,
+      required: true,
+      unique: true,
     },
-    preference:[
-        {
-            type:String
-        }
+    preference: [
+      {
+        type: String,
+      },
     ],
-    password:{
-        type:String,
-        required:true
-    }
-},{timestamps:true}
-)
+    password: {
+      type: String,
+      required: true,
+    },
+  },
+  { timestamps: true },
+);
 
-export const userModel = mongoose.model("users",userSchema)
+export const userModel = mongoose.model("users", userSchema);

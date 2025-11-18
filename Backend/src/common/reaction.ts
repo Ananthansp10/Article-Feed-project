@@ -1,4 +1,4 @@
-export enum Reaction{
-    LIKE = 'Like',
-    DISLIKE = 'Dislike'
+export enum Reaction {
+  LIKE = "Like",
+  DISLIKE = "Dislike",
 }

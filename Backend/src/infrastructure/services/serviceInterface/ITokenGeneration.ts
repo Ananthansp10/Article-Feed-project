@@ -1,4 +1,4 @@
-export interface ITokenGeneration{
-    generateAccessToken(userId:string):string;
-    generateRefreshToken(userId:string):string;
+export interface ITokenGeneration {
+  generateAccessToken(userId: string): string;
+  generateRefreshToken(userId: string): string;
 }

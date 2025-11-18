@@ -1,57 +1,54 @@
 import mongoose, { Schema } from "mongoose";
 
 const articleSchema = new Schema({
-    title:{
-        type:String,
-        required:true
+  title: {
+    type: String,
+    required: true,
+  },
+  description: {
+    type: String,
+    required: true,
+  },
+  author: {
+    type: Schema.Types.ObjectId,
+    ref: "users",
+    required: true,
+  },
+  image: {
+    type: String,
+    required: true,
+  },
+  type: {
+    type: String,
+    required: true,
+  },
+  likes: [
+    {
+      type: String,
+      ref: "users",
     },
-    description:{
-        type:String,
-        required:true
+  ],
+  disLikes: [
+    {
+      type: String,
+      ref: "users",
     },
-    author:{
-        type:Schema.Types.ObjectId,
-        ref:"users",
-        required:true
+  ],
+  blocks: [
+    {
+      type: String,
+      ref: "users",
     },
-    image:{
-        type:String,
-        required:true
-    },
-    type:
-        {
-            type:String,
-            required:true
-        }
-    ,
-    likes:[
-        {
+  ],
+  isVisible: {
+    type: Boolean,
+    required: true,
+    default: true,
+  },
+  date: {
+    type: String,
+    required: true,
+  },
+});
 
-            type:String,
-            ref:"users"
-        }
-    ],
-    disLikes:[
-        {
-            type:String,
-            ref:"users"
-        }
-    ],
-    blocks:[
-        {
-            type:String,
-            ref:"users"
-        }
-    ],
-    isVisible:{
-        type:Boolean,
-        required:true,
-        default:true
-    },
-    date:{
-        type:String,
-        required:true
-    }    
-})
-
-export const articleModel = mongoose.model("articles",articleSchema)
+export const articleModel = mongoose.model("articles", articleSchema);
