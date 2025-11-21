@@ -24,7 +24,7 @@ export class ChangePasswordUseCase implements IChangePasswordUseCase {
           StatusCode.NOT_FOUND,
         );
       } else {
-        let isCurrentPasswordMatch = bcrypt.compare(password, user.password);
+        let isCurrentPasswordMatch = await bcrypt.compare(password, user.password);
         if (!isCurrentPasswordMatch) {
           throw new CustomError(
             ErrorMessage.CURRENT_PASSWORD_WRONG,

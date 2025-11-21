@@ -14,9 +14,11 @@ export class ArticleFeedMapper {
         description: article.description,
         type: article.type,
         image: article.image,
-        likes: article.likes.length,
-        dislikes: article.disLikes.length,
+        isLiked: article.likes?.includes(userId) || false,
+        isDisliked: article.disLikes?.includes(userId) || false,
+        isBlocked: article.blocks?.includes(userId) || false,
         author: article.author,
+        date: article.date
       };
     });
     return result;

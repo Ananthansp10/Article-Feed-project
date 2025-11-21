@@ -9,9 +9,9 @@ export class ArticleMapper {
       description: articleData.description,
       author: articleData.author,
       type: articleData.type,
-      likes: articleData.likes,
-      dislikes: articleData.disLikes,
-      blocks: articleData.blocks,
+      likes: articleData.likes ?? [],
+      dislikes: articleData.disLikes ?? [],
+      blocks: articleData.blocks ?? [],
       date: articleData.date,
       image: articleData.image,
     };

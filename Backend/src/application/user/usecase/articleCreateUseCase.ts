@@ -26,9 +26,15 @@ export class ArticleCreateUseCase implements IArticleCreateUseCase {
       const currentDate = new Date().toISOString().split("T")[0];
       const article = new ArticleEntity({
         ...articleData,
+        image : articleData.image ? articleData.image : '',
+        author:new mongoose.Types.ObjectId(userId),
+        likes:[],
+        dislikes:[],
+        blocks:[],
         date: currentDate,
         isVisible: true,
       });
+      console.log(article)
       await this._articleRepo.create(article);
     } catch (error) {
       throw error;

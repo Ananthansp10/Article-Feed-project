@@ -12,6 +12,7 @@ export class UserMapper {
         userId: userData.userId ?? "",
         userName: userData.userName,
         email: userData.email,
+        preference: userData.preference
       },
       accessToken: accessToken,
       refreshToken: refreshToken,

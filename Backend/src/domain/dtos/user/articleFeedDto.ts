@@ -1,10 +1,14 @@
+import { Types } from "mongoose";
+
 export interface IArticleFeedResponseDto {
   articleId: string;
   title: string;
   description: string;
-  author: string;
+  author: string | Types.ObjectId;
   type: string;
   image: string;
-  likes: number;
-  dislikes: number;
+  isLiked: boolean;
+  isDisliked: boolean;
+  isBlocked: boolean;
+  date:string;
 }

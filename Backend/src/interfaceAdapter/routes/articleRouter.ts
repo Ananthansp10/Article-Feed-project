@@ -11,7 +11,10 @@ router.post(
   (req, res) => articleController.addArticle(req, res),
 );
 
-router.put("/update-article/:articleId", verifyToken, (req, res) =>
+router.put("/update-article/:articleId",
+   verifyToken,
+   upload.single("image"),
+   (req, res) =>
   articleController.updateArticle(req, res),
 );
 
@@ -19,7 +22,7 @@ router.post("/delete-article/:articleId", verifyToken, (req, res) =>
   articleController.DeleteArticleUseCase(req, res),
 );
 
-router.get("get-article/:userId", verifyToken, (req, res) =>
+router.get("/get-article/:userId", verifyToken, (req, res) =>
   articleController.getArticles(req, res),
 );
 
@@ -28,5 +31,10 @@ router.post(
   verifyToken,
   (req, res) => articleController.addReaction(req, res),
 );
+
+router.post(
+  "/block-article/:articleId/:userId", verifyToken, (req, res) =>
+    articleController.blockArticle(req, res)
+)
 
 export default router;

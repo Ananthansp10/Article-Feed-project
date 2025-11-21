@@ -15,7 +15,7 @@ export interface IArticleRepository {
   ): Promise<void>;
   findById(articleId: Types.ObjectId): Promise<ArticleEntity | null>;
   deleteArticle(articleId: Types.ObjectId): Promise<void>;
-  getArticles(authorId: Types.ObjectId): Promise<ArticleEntity[] | null>;
+  getArticles(authorId: Types.ObjectId): Promise<ArticleEntity[] | []>;
   addReations(
     articleId: Types.ObjectId,
     userId: string,

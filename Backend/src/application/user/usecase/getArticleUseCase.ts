@@ -14,7 +14,7 @@ export class GetArticleUseCase implements IGetArticleUseCase {
     if (!articles || articles?.length == 0) {
       return [];
     } else {
-      const result = articles?.map((article) => {
+      const result = articles.map((article) => {
         return ArticleMapper.toResponse(article);
       });
       return result;

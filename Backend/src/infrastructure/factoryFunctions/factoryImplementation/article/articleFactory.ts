@@ -9,7 +9,7 @@ export class ArticleFactory implements IArticleFactory {
       title: articleData.title,
       description: articleData.description,
       type: articleData.type,
-      author: articleData.author.toString(),
+      author: articleData.author,
       likes: articleData.likes,
       dislikes: articleData.disLikes,
       blocks: articleData.blocks,

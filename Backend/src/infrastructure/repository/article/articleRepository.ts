@@ -43,12 +43,12 @@ export class ArticleRepository implements IArticleRepository {
     });
   }
 
-  async getArticles(authorId: Types.ObjectId): Promise<ArticleEntity[] | null> {
-    const articles = await articleModel.find({ author: authorId });
+  async getArticles(authorId: Types.ObjectId): Promise<ArticleEntity[] | []> {
+    const articles = await articleModel.find({ author: authorId, isVisible: true });
     const result = articles.map((article) => {
       return this._articleFactory.toDomain(article);
     });
-    return result.length > 0 ? result : null;
+    return result.length > 0 ? result : [];
   }
 
   async addReations(

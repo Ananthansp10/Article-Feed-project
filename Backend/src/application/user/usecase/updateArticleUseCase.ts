@@ -15,7 +15,7 @@ export class UpdateArticleUseCase implements IUpdateArticleUseCase {
     articleData: IArticleRequestDto,
   ): Promise<void> {
     try {
-      const isArticleExist = this._articleRepo.findById(
+      const isArticleExist = await this._articleRepo.findById(
         new mongoose.Types.ObjectId(articleId),
       );
       if (!isArticleExist) {
@@ -27,8 +27,13 @@ export class UpdateArticleUseCase implements IUpdateArticleUseCase {
         let currentDate = new Date().toISOString().split("T")[0];
         const article = new ArticleEntity({
           ...articleData,
+          likes: isArticleExist.likes,
+          dislikes: isArticleExist.disLikes,
+          blocks: isArticleExist.blocks,
+          author: isArticleExist.author,
+          image:articleData.image ? articleData.image : isArticleExist.image,
           date: articleData.date ? articleData.date : currentDate,
-          isVisible: true,
+          isVisible: isArticleExist.isVisible,
         });
         await this._articleRepo.updateArticle(
           new mongoose.Types.ObjectId(articleId),

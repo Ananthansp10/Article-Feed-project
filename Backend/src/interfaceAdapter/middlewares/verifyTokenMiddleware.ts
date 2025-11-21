@@ -77,6 +77,7 @@ export const verifyToken = (
       },
     );
   } catch (error) {
+    console.log(error)
     return res.status(StatusCode.INTERNAL_SERVER).json({
       success: false,
       message: ErrorMessage.INTERNAL_SERVER_ERROR,

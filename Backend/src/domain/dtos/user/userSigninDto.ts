@@ -8,6 +8,7 @@ export interface IUserSigninResponseDto {
     userId: string;
     userName: string;
     email: string;
+    preference:string[] | string;
   };
   accessToken: string;
   refreshToken: string;

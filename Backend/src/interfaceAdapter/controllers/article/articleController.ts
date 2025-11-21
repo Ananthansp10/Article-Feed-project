@@ -22,7 +22,7 @@ export class ArticleController {
 
   async addArticle(req: Request, res: Response) {
     try {
-      let imageUrl = req.file?.path;
+      let imageUrl = req.file?.path ?? '';
       await this._createArticleUseCase.execute(req.params.userId, {
         ...req.body,
         image: imageUrl,
@@ -48,7 +48,8 @@ export class ArticleController {
 
   async updateArticle(req: Request, res: Response) {
     try {
-      await this._updateArticleUseCase.execute(req.params.authorId, req.body);
+      const imageUrl = req.file?.path
+      await this._updateArticleUseCase.execute(req.params.articleId, imageUrl ? {...req.body,image:imageUrl} : req.body);
       res
         .status(StatusCode.SUCCESS_CODE)
         .json({ success: false, message: SuccessMessage.ARTICLE_UPDATED });
@@ -75,6 +76,7 @@ export class ArticleController {
         .status(StatusCode.SUCCESS_CODE)
         .json({ success: true, message: SuccessMessage.ARTICLE_DELETED });
     } catch (error) {
+      console.log(error)
       if (error instanceof CustomError) {
         res
           .status(error.statusCode)
@@ -92,7 +94,7 @@ export class ArticleController {
 
   async getArticles(req: Request, res: Response) {
     try {
-      const result = this._getArticleUseCase.execute(req.params.userId);
+      const result = await this._getArticleUseCase.execute(req.params.userId);
       res
         .status(StatusCode.SUCCESS_CODE)
         .json({
