@@ -44,13 +44,13 @@ export class UserAuthController {
         httpOnly: true,
         secure: true,
         sameSite: "none",
-        maxAge: Number(process.env.MAX_AGE ?? ""),
+        maxAge: Number(process.env.MAX_AGE ?? "0"),
       });
       res.cookie("refreshToken", refreshToken, {
         httpOnly: true,
         secure: true,
         sameSite: "none",
-        maxAge: Number(process.env.MAX_AGE ?? ""),
+        maxAge: Number(process.env.MAX_AGE ?? "0"),
       });
       res
         .status(StatusCode.SUCCESS_CODE)

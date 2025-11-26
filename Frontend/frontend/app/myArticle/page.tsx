@@ -133,12 +133,13 @@ export default function MyArticles() {
   const handleImageUpload = (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
-      setFormData({ ...formData, image: file }); // store as File
+      setFormData({ ...formData, image: file });
     }
   };
 
   return (
     <div className="flex min-h-screen bg-gray-50">
+
       {/* Sidebar */}
       <aside
         className={`fixed lg:static inset-y-0 left-0 z-50 w-64 bg-gray-900 text-white transform transition-transform duration-300 ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}
@@ -187,16 +188,28 @@ export default function MyArticles() {
               <div key={article.articleId} className="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-all duration-300">
                 <img src={article.image} alt={article.title} className="w-full h-48 object-cover"/>
                 <div className="p-6">
+                  
                   <div className="flex items-center justify-between mb-3">
                     <span className="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-sm font-semibold">{article.type}</span>
                     <span className="text-sm text-gray-500">{article.date}</span>
                   </div>
+
                   <h3 className="text-xl font-bold text-gray-900 mb-2">{article.title}</h3>
+
                   <p className="text-gray-600 mb-4 line-clamp-3">{article.description}</p>
+
+                  {/* ✅ Added Likes / Dislikes / Blocks Counts */}
+                  <div className="flex items-center gap-4 text-sm text-gray-600 mb-4">
+                    <span>👍 {article.likes.length}</span>
+                    <span>👎 {article.dislikes.length}</span>
+                    <span>⛔ {article.blocks.length}</span>
+                  </div>
+
                   <div className="flex gap-3">
                     <button onClick={()=>handleEdit(article)} className="flex-1 px-4 py-2 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition-colors">Edit</button>
                     <button onClick={()=>handleDeleteClick(article.articleId)} className="flex-1 px-4 py-2 bg-red-500 text-white rounded-lg font-semibold hover:bg-red-600 transition-colors">Delete</button>
                   </div>
+
                 </div>
               </div>
             ))}
@@ -222,12 +235,14 @@ export default function MyArticles() {
                 {categories.map(cat => <option key={cat} value={cat}>{cat}</option>)}
               </select>
               <input type="file" accept="image/*" onChange={handleImageUpload} />
+
               {formData.image && typeof formData.image !== 'string' && (
                 <img src={URL.createObjectURL(formData.image)} alt="Preview" className="w-full h-48 object-cover rounded-lg mt-2"/>
               )}
               {formData.image && typeof formData.image === 'string' && (
                 <img src={formData.image} alt="Preview" className="w-full h-48 object-cover rounded-lg mt-2"/>
               )}
+
               <div className="flex gap-4 pt-4">
                 <button onClick={handleSaveEdit} className="flex-1 px-6 py-3 bg-blue-600 text-white rounded-lg">Save Changes</button>
                 <button onClick={()=>setIsEditModalOpen(false)} className="flex-1 px-6 py-3 bg-gray-200 rounded-lg">Cancel</button>
@@ -259,6 +274,7 @@ export default function MyArticles() {
           {toast.message}
         </div>
       )}
+
     </div>
   );
 }
